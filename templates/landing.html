@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3 class="mb-4">Available Fitness Plans</h3>
+
+<div class="row">
+  {% for plan in plans %}
+  <div class="col-md-4 mb-3">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h5>{{ plan.title }}</h5>
+        <p class="text-muted">Trainer: {{ plan.trainer.username }}</p>
+        <p><b>₹{{ plan.price }}</b></p>
+        <a href="/plan/{{ plan.id }}/" class="btn btn-outline-primary btn-sm">
+          View Plan
+        </a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

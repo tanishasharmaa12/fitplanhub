@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3 class="mb-3">Trainer Dashboard</h3>
+
+<div class="card p-3 mb-4">
+<form method="post">
+    {% csrf_token %}
+    <input class="form-control mb-2" name="title" placeholder="Plan Title" required>
+    <textarea class="form-control mb-2" name="description" placeholder="Description" required></textarea>
+    <input class="form-control mb-2" name="price" placeholder="Price" required>
+    <input class="form-control mb-3" name="duration" placeholder="Duration (days)" required>
+    <button class="btn btn-primary">Create Plan</button>
+</form>
+</div>
+
+<h5>Your Plans</h5>
+<ul class="list-group">
+{% for plan in plans %}
+    <li class="list-group-item d-flex justify-content-between">
+        {{ plan.title }}
+        <span>₹{{ plan.price }}</span>
+    </li>
+{% endfor %}
+</ul>
+
+{% endblock %}

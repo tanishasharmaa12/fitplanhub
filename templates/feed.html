@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3>Your Feed</h3>
+
+<ul class="list-group">
+{% for plan in plans %}
+    <li class="list-group-item">
+        <b>{{ plan.title }}</b> — {{ plan.trainer }}
+        {% if plan.purchased %}
+            <span class="badge bg-success ms-2">Purchased</span>
+        {% endif %}
+    </li>
+{% endfor %}
+</ul>
+
+{% endblock %}

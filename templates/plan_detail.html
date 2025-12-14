@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card p-4">
+<h3>{{ plan.title }}</h3>
+<p class="text-muted">Trainer: {{ plan.trainer.username }}</p>
+<p class="fw-bold">₹{{ plan.price }}</p>
+
+<form method="post">
+{% csrf_token %}
+{% if is_following %}
+    <button name="unfollow" class="btn btn-warning mb-2">Unfollow Trainer</button>
+{% else %}
+    <button name="follow" class="btn btn-info mb-2">Follow Trainer</button>
+{% endif %}
+</form>
+
+{% if subscribed %}
+    <hr>
+    <p>{{ plan.description }}</p>
+    <p><b>Duration:</b> {{ plan.duration }} days</p>
+{% else %}
+    <form method="post">
+        {% csrf_token %}
+        <button name="subscribe" class="btn btn-success">Subscribe</button>
+    </form>
+{% endif %}
+</div>
+
+{% endblock %}
